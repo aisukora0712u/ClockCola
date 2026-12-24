@@ -1,0 +1,44 @@
+[package]
+name = "clockcola"
+version = "0.1.1"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/aisukora0712u/ClockCola"
+description = "轻量桌面时钟：专注时段、倒计时、闹钟、秒表、世界时钟，带任务联动与 AI 接口"
+default-run = "ClockCola"
+
+[lib]
+name = "clockcola"
+path = "src/lib.rs"
+
+# 界面程序：常驻、唯一持有数据
+[[bin]]
+name = "ClockCola"
+path = "src/main.rs"
+
+# 命令行与 MCP：很薄的一层，通过命名管道把命令转给界面程序
+[[bin]]
+name = "cola"
+path = "src/bin/cola.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-sys = { version = "0.61.2", features = [
+  "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Media_Audio",
+  "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem",
+  "Win32_System_DataExchange", "Win32_System_Memory", "Win32_System_Power", "Win32_System_LibraryLoader", "Win32_System_RemoteDesktop", "Win32_System_Pipes", "Win32_System_Registry",
+  "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Time", "Win32_System_IO",
+  "Win32_System_Console", "Win32_UI_Controls", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
